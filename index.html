@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBFIX - Repair Your Electronics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c8c3f;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b35;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .nav-link {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&auto=format&fit=crop&w=1800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 15px auto;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #237235;
+            border-color: #237235;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .impact-stats {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .page-section {
+            display: none;
+            padding: 60px 0;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        .service-img {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Login Modal Styles */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+        }
+        
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .modal-tabs {
+            display: flex;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .modal-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-floating {
+            margin-bottom: 15px;
+        }
+        
+        .modal-footer {
+            justify-content: center;
+            border-top: none;
+            padding-top: 0;
+        }
+        
+        .social-login {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .social-btn {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f1f1f1;
+            line-height: 40px;
+            text-align: center;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .facebook-btn {
+            color: #3b5998;
+        }
+        
+        .google-btn {
+            color: #DB4437;
+        }
+        
+        .twitter-btn {
+            color: #1DA1F2;
+        }
+        
+        .user-status {
+            display: none;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tools me-2"></i>WEBFIX
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" onclick="showPage('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('services')">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('about')">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-2" href="#" onclick="openLoginModal()">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-2" href="#" onclick="openLoginModal()">Sign Up</a>
+                    </li>
+                    <li class="nav-item user-status">
+                        <div class="d-flex align-items-center">
+                            <div class="user-avatar" id="userAvatar">U</div>
+                            <span id="userName">User</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active-page">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-4">Repair, Don't Replace</h1>
+                <p class="lead mb-4">WEBFIX empowers you to repair your electronic devices, save money, and help the environment.</p>
+                <a href="#features" class="btn btn-primary btn-lg me-2" onclick="scrollToFeatures()">Get Started</a>
+                <a href="#" class="btn btn-outline-light btn-lg" onclick="openLoginModal()">Create Account</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <div class="container">
+                <h2 class="text-center section-title">How WEBFIX Works</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="feature-card card p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3>Repair Guides</h3>
+                            <p>Step-by-step tutorials for a wide range of devices from smartphones to game consoles.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card card p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <h3>Parts & Tools</h3>
+                            <p>High-quality replacement parts and specialized tools for safe and effective repairs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card card p-4 text-center">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Community Support</h3>
+                            <p>User forums and Q&A sections to help solve even the most uncommon device issues.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section class="impact-stats text-center">
+            <div class="container">
+                <h2 class="mb-5">Our Impact</h2>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-number">50K+</div>
+                        <p>Repair Guides</p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-number">120K+</div>
+                        <p>Community Members</p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-number">1.2M+</div>
+                        <p>Devices Repaired</p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-number">850T+</div>
+                        <p>E-Waste Prevented</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-5">
+            <div class="container text-center">
+                <h2 class="section-title">Join the Repair Revolution</h2>
+                <p class="lead mb-4">Be part of the movement to reduce electronic waste and empower people to fix their devices.</p>
+                <a href="#" class="btn btn-primary btn-lg" onclick="openLoginModal()">Create Account</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page-section">
+        <div class="container py-5">
+            <h2 class="text-center section-title">Our Services</h2>
+            
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1581093458799-a1b8c7e93606?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Repair Guides" class="img-fluid service-img">
+                </div>
+                <div class="col-md-6">
+                    <h3>Repair Guides</h3>
+                    <p>Our comprehensive library of repair guides covers a wide range of devices including smartphones, laptops, cameras, game consoles, and more. Each guide includes:</p>
+                    <ul>
+                        <li>Step-by-step instructions with clear photos</li>
+                        <li>Difficulty ratings and time estimates</li>
+                        <li>Required tools and parts lists</li>
+                        <li>Troubleshooting tips</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('home')">Browse Guides</a>
+                </div>
+            </div>
+            
+            <div class="row align-items-center mb-5 flex-md-row-reverse">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1603732551681-2e91159b9dc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Parts Marketplace" class="img-fluid service-img">
+                </div>
+                <div class="col-md-6">
+                    <h3>Parts & Tools Marketplace</h3>
+                    <p>We offer high-quality replacement parts and specialized tools designed for safe and effective repairs. Our marketplace features:</p>
+                    <ul>
+                        <li>Genuine and compatible parts for popular devices</li>
+                        <li>Professional-grade repair tools</li>
+                        <li>Customer reviews and ratings</li>
+                        <li>Fast shipping and easy returns</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('home')">Visit Marketplace</a>
+                </div>
+            </div>
+            
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community Support" class="img-fluid service-img">
+                </div>
+                <div class="col-md-6">
+                    <h3>Community Support</h3>
+                    <p>Join our vibrant community of repair enthusiasts where you can:</p>
+                    <ul>
+                        <li>Ask questions and get help with tricky repairs</li>
+                        <li>Share your repair experiences and tips</li>
+                        <li>Connect with other DIY enthusiasts</li>
+                        <li>Participate in repair challenges and events</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('home')">Join Community</a>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h3>Educational Resources</h3>
+                    <p class="lead">WEBFIX offers training materials for schools and repair professionals looking to enhance their skills.</p>
+                    <a href="#" class="btn btn-outline-primary" onclick="showPage('home')">Educational Programs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page-section">
+        <div class="container py-5">
+            <h2 class="text-center section-title">About WEBFIX</h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <p class="lead text-center">WEBFIX is an online platform dedicated to empowering users to repair their own electronic devices, gadgets, and other household items.</p>
+                    
+                    <h3 class="mt-5">Our Mission</h3>
+                    <p>To help individuals fix their own devices, extend the life of electronics, and reduce e-waste worldwide.</p>
+                    
+                    <h3 class="mt-5">What Makes Us Different</h3>
+                    <p>WEBFIX differentiates itself by offering free, openly licensed repair guides, a transparent parts marketplace, and an active community. We target:</p>
+                    <ul>
+                        <li>DIY enthusiasts seeking to save money and learn new skills</li>
+                        <li>Students and educators interested in sustainable technology practices</li>
+                        <li>Repair businesses looking for reliable parts and guides</li>
+                    </ul>
+                    
+                    <h3 class="mt-5">Business Model</h3>
+                    <p>We sustain our operations through:</p>
+                    <ul>
+                        <li>Sales of tools and replacement parts</li>
+                        <li>Educational kits for schools and training programs</li>
+                        <li>Optional premium content (advanced repair courses)</li>
+                    </ul>
+                    
+                    <div class="card mt-5">
+                        <div class="card-body">
+                            <h4>Future Goals</h4>
+                            <ul>
+                                <li>Expand coverage to include home appliances and vehicles</li>
+                                <li>Develop a mobile app for easier guide access and community interaction</li>
+                                <li>Partner with educational institutions worldwide</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-12 text-center">
+                    <h3>Join Our Mission</h3>
+                    <p class="lead">Be part of the movement to reduce electronic waste and promote a sustainable, repair-friendly culture globally.</p>
+                    <a href="#" class="btn btn-primary btn-lg" onclick="openLoginModal()">Get Involved</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>WEBFIX</h4>
+                    <p>Empowering users to repair their own electronic devices and reduce e-waste worldwide.</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#" onclick="showPage('home')">Home</a>
+                        <a href="#" onclick="showPage('services')">Services</a>
+                        <a href="#" onclick="showPage('about')">About</a>
+                        <a href="#" onclick="showPage('home')">Contact</a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Resources</h5>
+                    <div class="footer-links">
+                        <a href="#" onclick="showPage('services')">Repair Guides</a>
+                        <a href="#" onclick="showPage('home')">Community Forum</a>
+                        <a href="#" onclick="showPage('home')">Blog</a>
+                        <a href="#" onclick="showPage('home')">FAQs</a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Subscribe to Our Newsletter</h5>
+                    <p>Get the latest repair tips and updates.</p>
+                    <form id="newsletterForm">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Your email" required>
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 WEBFIX. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light me-3" onclick="alert('Privacy Policy page would go here')">Privacy Policy</a>
+                    <a href="#" class="text-light" onclick="alert('Terms of Service page would go here')">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Welcome to WEBFIX</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-tabs">
+                    <div class="modal-tab active" id="loginTab">Login</div>
+                    <div class="modal-tab" id="signupTab">Sign Up</div>
+                </div>
+                <div class="tab-content active" id="loginForm">
+                    <form id="loginFormElement">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+                            <label for="loginEmail">Email address</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                            <label for="loginPassword">Password</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="rememberLogin">
+                            <label class="form-check-label" for="rememberLogin">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">Login</button>
+                        <div class="text-center mt-3">
+                            <a href="#" class="text-muted" onclick="alert('Password reset functionality would go here')">Forgot password?</a>
+                        </div>
+                    </form>
+                    <div class="social-login">
+                        <p class="text-muted">Or login with</p>
+                        <a href="https://facebook.com" class="social-btn facebook-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://google.com" class="social-btn google-btn" target="_blank"><i class="fab fa-google"></i></a>
+                        <a href="https://twitter.com" class="social-btn twitter-btn" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="tab-content" id="signupForm">
+                    <form id="signupFormElement">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="signupName" placeholder="Your Name" required>
+                            <label for="signupName">Full Name</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="signupEmail" placeholder="name@example.com" required>
+                            <label for="signupEmail">Email address</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="password" class="form-control" id="signupPassword" placeholder="Password" required>
+                            <label for="signupPassword">Password</label>
+                        </div>
+                        <div class="form-floating">
+                            <input type="password" class="form-control" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                            <label for="signupConfirmPassword">Confirm Password</label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="termsAgree" required>
+                            <label class="form-check-label" for="termsAgree">I agree to the <a href="#" onclick="alert('Terms of Service page would go here')">Terms of Service</a> and <a href="#" onclick="alert('Privacy Policy page would go here')">Privacy Policy</a></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">Create Account</button>
+                    </form>
+                    <div class="social-login">
+                        <p class="text-muted">Or sign up with</p>
+                        <a href="https://facebook.com" class="social-btn facebook-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://google.com" class="social-btn google-btn" target="_blank"><i class="fab fa-google"></i></a>
+                        <a href="https://twitter.com" class="social-btn twitter-btn" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Page navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to the clicked nav link
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        function scrollToFeatures() {
+            // If we're not already on the home page, switch to it first
+            if (!document.getElementById('home').classList.contains('active-page')) {
+                showPage('home');
+                // Wait for the page to show before scrolling
+                setTimeout(() => {
+                    document.getElementById('features').scrollIntoView({behavior: 'smooth'});
+                }, 100);
+            } else {
+                // If we're already on the home page, just scroll
+                document.getElementById('features').scrollIntoView({behavior: 'smooth'});
+            }
+        }
+        
+        // Login/Signup Modal Functions
+        function openLoginModal() {
+            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+        }
+        
+        // Switch between login and signup tabs
+        document.getElementById('loginTab').addEventListener('click', function() {
+            document.getElementById('loginTab').classList.add('active');
+            document.getElementById('signupTab').classList.remove('active');
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+        });
+        
+        document.getElementById('signupTab').addEventListener('click', function() {
+            document.getElementById('signupTab').classList.add('active');
+            document.getElementById('loginTab').classList.remove('active');
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('loginForm').classList.remove('active');
+        });
+        
+        // Form submission handling
+        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (email && password) {
+                // In a real application, you would send this data to your server
+                // For demonstration, we'll just simulate a successful login
+                simulateLogin(email);
+                
+                // Close the modal
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                loginModal.hide();
+            }
+        });
+        
+        document.getElementById('signupFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Simple validation
+            if (password !== confirmPassword) {
+                alert("Passwords don't match!");
+                return;
+            }
+            
+            if (name && email && password) {
+                // In a real application, you would send this data to your server
+                // For demonstration, we'll just simulate a successful signup and login
+                simulateLogin(name);
+                
+                // Close the modal
+                const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                loginModal.hide();
+            }
+        });
+        
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            if (email) {
+                alert('Thank you for subscribing to our newsletter with: ' + email);
+                this.reset();
+            }
+        });
+        
+        function simulateLogin(userName) {
+            // Hide login buttons and show user status
+            document.querySelectorAll('.btn-outline-primary, .btn-primary').forEach(btn => {
+                if (btn.textContent.includes('Login') || btn.textContent.includes('Sign Up') || 
+                    btn.textContent.includes('Create Account') || btn.textContent.includes('Get Involved')) {
+                    btn.style.display = 'none';
+                }
+            });
+            
+            // Show user status
+            document.querySelector('.user-status').style.display = 'flex';
+            document.getElementById('userName').textContent = userName;
+            document.getElementById('userAvatar').textContent = userName.charAt(0).toUpperCase();
+            
+            // Show success message
+            alert('Welcome to WEBFIX, ' + userName + '! You are now logged in.');
+        }
+        
+        // Make all buttons functional
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add functionality to all buttons that don't have specific actions
+            document.querySelectorAll('a.btn').forEach(button => {
+                if (!button.getAttribute('onclick') && !button.getAttribute('href') && button.getAttribute('href') !== '#') {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('This feature would be implemented in a full version of the application.');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
